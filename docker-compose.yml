@@ -1,0 +1,96 @@
+# version: "3.9"
+
+# services:
+#   db:
+#     image: postgres:16
+#     container_name: sisp_db
+#     restart: unless-stopped
+#     environment:
+#       DB_NAME: ${DB_DATABASE}
+#       DB_USER: ${DB_USER}
+#       DB_PASSWORD: ${DB_PASSWORD}
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+#     networks:
+#       - sisp_network
+
+  # backend:
+  #   build:
+  #     context: "./API SIS-P/services-app2"
+  #     dockerfile: Dockerfile
+  #   container_name: sisp_backend
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - db
+  #   environment:
+  #     NODE_ENV: production
+  #     PORT: 3000
+  #     DB_HOST: db
+  #     DB_PORT: 5432
+  #     DB_USER: ${DB_USER}
+  #     DB_PASSWORD: ${DB_PASSWORD}
+  #     DB_DATABASE: ${DB_DATABASE}
+  #     DB_DIALECT: postgres
+  #     JWT_SECRET: ${JWT_SECRET}
+  #     CORREO: ${CORREO}
+  #     CORREO_ADMIN: ${CORREO_ADMIN}
+  #     CLAVE: ${CLAVE}
+  #     CORREO1: ${CORREO1}
+  #     CLAVE1: ${CLAVE1}
+  #     CORS_ORIGIN: ${CORS_ORIGIN}
+  #   ports:
+  #     - "3000:3000"
+  #   volumes:
+  #     - backend_uploads:/app/uploads
+  #   networks:
+  #     - sisp_network
+
+  # frontend:
+  #   build:
+  #     context: "./cliente-sis-p"
+  #     dockerfile: Dockerfile
+  #     args:
+  #       VITE_API_URL: ${VITE_API_URL}
+  #   container_name: sisp_frontend
+  #   restart: unless-stopped
+  #   depends_on:
+  #     - backend
+  #   ports:
+  #     - "80:80"
+  #   networks:
+  #     - sisp_network
+
+# volumes:
+#   postgres_data:
+#   # backend_uploads:
+
+# networks:
+#   sisp_network:
+#     driver: bridge
+
+
+services:
+  db:
+    image: postgres:16
+    container_name: sisp_db
+    restart: unless-stopped
+    environment:
+   
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sisp_network
+
+volumes:
+  postgres_data:
+
+networks:
+  sisp_network:
+    driver: bridge
